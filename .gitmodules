@@ -1,9 +1,6 @@
 [submodule "batchtools"]
 	path = batchtools
-	url = https://github.com/computationalrelativity/batchtools.git
+	url = git@github.com:computationalrelativity/batchtools.git
 [submodule "athenak"]
 	path = athenak
-	url = https://github.com/IAS-Astrophysics/athenak.git
-[submodule "vecpotential"]
-	path = vecpotential
-	url = https://bitbucket.org/dradice/vecpotential.git
+	url = git@github.com:IAS-Astrophysics/athenak.git
