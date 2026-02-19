@@ -1,0 +1,87 @@
+# AthenaK input file for a zoom in simulations
+
+<comment>
+problem  = Zoom in simulation 
+
+<job>
+basename = zoom
+
+<mesh>
+nghost = 4       # Number of ghost cells
+nx1    = 128     # number of cells in x1-direction
+x1min  = -4.0    # minimum x1
+x1max  = 4.0     # maximum x1
+ix1_bc = user    # inner boundary
+ox1_bc = user    # outer boundary
+
+nx2    = 128     # number of cells in x2-direction
+x2min  = -4.0    # minimum x2
+x2max  = 4.0     # maximum x2
+ix2_bc = user    # inner boundary
+ox2_bc = user    # outer boundary
+
+nx3    = 128     # number of cells in x3-direction
+x3min  = -4.0    # minimum x3
+x3max  = 4.0     # maximum x3
+ix3_bc = user    # inner boundary
+ox3_bc = user    # outer boundary
+
+<meshblock>
+nx1  = 64        # Number of cells in each MeshBlock, X1-dir
+nx2  = 64        # Number of cells in each MeshBlock, X2-dir
+nx3  = 64        # Number of cells in each MeshBlock, X3-dir
+
+<time>
+evolution  = dynamic    # dynamic/kinematic/static
+integrator = rk3        # time integration algorithm
+cfl_number = 0.25
+tlim       = 500.0
+ndiag      = 1          # cycles between diagnostic output
+
+<coord>
+general_rel = true      # general relativity
+excise      = false     # UNUSED but needed
+m           = 1.0       # UNUSED but needed
+a           = 0.0       # UNUSED but needed
+
+<mhd>
+gamma       = 2.0         # UNUSED but needed
+eos         = ideal       # UNUSED but needed
+
+dyn_eos     = compose     # EOS type
+dyn_error   = reset_floor # error policy
+reconstruct = wenoz       # spatial reconstruction method
+rsolver     = hlle        # Riemann solver to be used
+fofc        = true
+enforce_maximum = true
+dmp_M       = 1.2
+nscalars    = 1
+
+dfloor      = 3e-15        # floor on density rho
+s0_atmosphere = 0.5
+c2p_tol     = 2.49e-13
+gamma_max   = 20.025      # Ceiling on Lorentz factor
+use_NQT     = false
+
+table = ../BATCH/include/SFHo_nu.athtable 
+
+<adm>
+dynamic = true
+
+<problem>
+file_basename = ../BATCH/include/bns.cart_64_45_
+user_hist = true
+fnmin = 0
+fnmax = 5204
+
+<output1>
+file_type   = hst        # History data dump
+dt          = 0.1        # time increment between outputs
+data_format = %20.15e
+
+<output2>
+file_type   = bin        # VTK data dump
+variable    = mhd_w_bcc  # variables to be output
+dt          = 1.0        # time increment between outputs
+
+
